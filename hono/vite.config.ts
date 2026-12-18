@@ -14,6 +14,9 @@ export default defineConfig(({ mode }) => {
       build: {
         emptyOutDir: false,
         copyPublicDir: true,
+        // Vite 8 の既定ターゲットは新しく、range media query (`width>=48rem`) 等を出力して
+        // 古い iOS Safari でレスポンシブが効かなくなるため、Vite 6 の既定と同等に固定する
+        cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
         rollupOptions: {
           input: './src/style.css',
           output: {

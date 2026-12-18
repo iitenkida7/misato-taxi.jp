@@ -7,7 +7,7 @@
 - **Hono** + `hono/jsx` — ページ/コンポーネントを JSX(TSX) で記述
 - **@hono/vite-ssg** — 登録ルートをクロールして静的HTMLを生成（サーバーは常駐しない）
 - **Tailwind CSS v4** — `@tailwindcss/vite`。設定はCSSファースト（`@import "tailwindcss"`）
-- **Vite** / **Bun 1.4** — ランタイム・パッケージマネージャ
+- **Vite** / **Bun 1.5** — ランタイム・パッケージマネージャ
 - **GTM** `GTM-MBND75W`（`@nuxtjs/gtm` の置き換え。素のスニペットを `src/index.tsx` に内包）
 
 > 旧スタックは Nuxt 2（EOL）。レガシーの `nuxt/` は削除済み（過去のコードは git 履歴で参照可）。開発は必ず `hono/` 側で行う。
@@ -54,9 +54,9 @@ make generate  # dist/ を生成（= bun run build）
 make logs
 ```
 
-- Dockerfile は無し。[compose.yml](compose.yml) が `image: oven/bun:1.4` を直接使い、`working_dir`/`command`/`ports` を指定するだけ
+- Dockerfile は無し。[compose.yml](compose.yml) が `image: oven/bun:1.5` を直接使い、`working_dir`/`command`/`ports` を指定するだけ
 - dev サーバは port **3000**（`vite.config.ts` で `server.host:true, port:3000`）
-- 直接叩く例: `docker run --rm -u 0 -v "$PWD/hono":/app oven/bun:1.4 sh -c "bun install && bun run build"`
+- 直接叩く例: `docker run --rm -u 0 -v "$PWD/hono":/app oven/bun:1.5 sh -c "bun install && bun run build"`
 
 ## コーディング規約（hono/jsx）
 
